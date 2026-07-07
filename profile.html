@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อมูลนักศึกษา - Student Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* Animated shapes background */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: rotate 20s linear infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 10%;
+            border: 3px solid white;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+
+        .shape:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 15%;
+            border: 3px solid white;
+            border-radius: 50%;
+            animation-duration: 15s;
+        }
+
+        .shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 20%;
+            border: 3px solid white;
+            animation-duration: 25s;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4em;
+            box-shadow: 0 10px 30px rgba(17, 153, 142, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 10px 30px rgba(17, 153, 142, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 15px 40px rgba(17, 153, 142, 0.6);
+            }
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #38ef7d;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(56, 239, 125, 0.4);
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.2em;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .student-id {
+            display: inline-block;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(17, 153, 142, 0.3);
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 18px 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .info-item:hover {
+            background: #fff;
+            border-color: #11998e;
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(17, 153, 142, 0.15);
+        }
+
+        .info-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, rgba(17, 153, 142, 0.1), rgba(56, 239, 125, 0.1));
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3em;
+            flex-shrink: 0;
+        }
+
+        .info-content {
+            text-align: left;
+        }
+
+        .info-label {
+            color: #888;
+            font-size: 0.85em;
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            color: #333;
+            font-size: 1.05em;
+            font-weight: 500;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 16px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(17, 153, 142, 0.4);
+        }
+
+        .back-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(17, 153, 142, 0.5);
+        }
+
+        .skills-section {
+            margin-top: 25px;
+            margin-bottom: 30px;
+            padding-top: 25px;
+            border-top: 2px dashed #eee;
+        }
+
+        .skills-title {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(17, 153, 142, 0.1), rgba(56, 239, 125, 0.1));
+            color: #11998e;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .profile-card {
+                padding: 35px 25px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .avatar {
+                width: 120px;
+                height: 120px;
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background Shapes -->
+    <div class="bg-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar-container">
+            <div class="avatar">👨‍🎓</div>
+            <span class="status-badge">🟢 Active</span>
+        </div>
+
+        <h1>นายสมชาย ใจดี</h1>
+        <div class="student-id">🎫 รหัส: 6512345678</div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-icon">🏛️</div>
+                <div class="info-content">
+                    <div class="info-label">คณะ</div>
+                    <div class="info-value">วิทยาศาสตร์และเทคโนโลยี</div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📚</div>
+                <div class="info-content">
+                    <div class="info-label">สาขาวิชา</div>
+                    <div class="info-value">วิทยาการคอมพิวเตอร์</div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📅</div>
+                <div class="info-content">
+                    <div class="info-label">ชั้นปี</div>
+                    <div class="info-value">ปี 2 (เทอม 2/2568)</div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📧</div>
+                <div class="info-content">
+                    <div class="info-label">อีเมล</div>
+                    <div class="info-value">somchai@example.com</div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📱</div>
+                <div class="info-content">
+                    <div class="info-label">โทรศัพท์</div>
+                    <div class="info-value">081-234-5678</div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">⭐</div>
+                <div class="info-content">
+                    <div class="info-label">เกรดเฉลี่ย (GPA)</div>
+                    <div class="info-value">3.50</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="skills-section">
+            <div class="skills-title">🛠️ ทักษะและความสนใจ</div>
+            <div class="skills-tags">
+                <span class="skill-tag">HTML/CSS</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">MySQL</span>
+                <span class="skill-tag">Web Development</span>
+            </div>
+        </div>
+
+        <!-- Hyperlink กลับไปหน้าแรก -->
+        <a href="index.html" class="back-link">
+            <span>🏠</span>
+            <span>กลับหน้าแรก</span>
+        </a>
+    </div>
+</body>
+
+</html>
